@@ -1,0 +1,16 @@
+body {
+    background-color: #F8F8F8;
+  }
+
+.postBox {
+    display: block;
+    margin-left: 100px;
+    margin-bottom: 10px;
+}
+.descriptionBox {
+    width: 500px;
+    height: 100px;
+}
+.titleBox {
+    width: 500px;
+}

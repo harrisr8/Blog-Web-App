@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Posts</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <%- include("partials/header") %>
+
+  <!-- Main content grows to fill the space -->
+  <main class="flex-grow-1">
+    <div class="container py-4">
+      <h1 class="mb-4">All Member Posts</h1>
+
+      <div class="d-flex flex-column gap-3">
+        <% if (locals.posts) { %>
+          <% Object.keys(posts).forEach(key => { %>
+            <!-- Each iteration wrapped in its own row -->
+            <div class="d-flex gap-2 align-items-center">
+              <!-- View button -->
+              <form action="/fullPost" method="post">
+                <input type="hidden" name="place" value="<%= key %>">
+                <button class="btn btn-link" type="submit"><%= key %></button>
+              </form>
+      
+              <!-- Delete button -->
+              <form action="/delete" method="post">
+                <input type="hidden" name="place" value="<%= key %>">
+                <button class="btn btn-secondary btn-sm" type="submit">Delete</button>
+              </form>
+            </div>
+          <% }); %>
+        <% } %>
+      </div>
+
+    </div>
+  </main>
+
+  <%- include("partials/footer") %>
+
+</body>
+</html>
